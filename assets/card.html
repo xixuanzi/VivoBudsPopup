@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>vivo buds popup shell</title>
+<script>
+  if (new URLSearchParams(location.search).get('theme') === 'dark') {
+    document.documentElement.classList.add('dark');
+  }
+</script>
+<style>
+  :root {
+    --card-bg:
+      radial-gradient(150px 110px at 83% 6%, rgba(91, 124, 255, 0.20), rgba(91, 124, 255, 0) 72%),
+      radial-gradient(170px 130px at 6% 96%, rgba(125, 200, 255, 0.18), rgba(125, 200, 255, 0) 72%),
+      linear-gradient(155deg, #EDF3FF 0%, #F7FAFF 34%, #FFFFFF 68%, #F4F7FE 100%);
+    --card-shadow:
+      0 18px 36px rgba(24, 39, 88, 0.20),
+      0 5px 14px rgba(24, 39, 88, 0.10),
+      0 0 0 1px rgba(78, 102, 168, 0.10);
+    --card-sheen: linear-gradient(180deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0) 26%);
+    --card-ring: inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+    --brand: #415FFF;
+    --pill-bg: rgba(34, 197, 94, 0.11);
+    --pill-fg: #16804A;
+    --pill-dot: #22C55E;
+    --pill-glow: rgba(34, 197, 94, 0.14);
+  }
+  :root.dark {
+    --card-bg:
+      radial-gradient(150px 110px at 83% 6%, rgba(96, 128, 255, 0.26), rgba(96, 128, 255, 0) 72%),
+      radial-gradient(170px 130px at 6% 96%, rgba(124, 102, 255, 0.16), rgba(124, 102, 255, 0) 72%),
+      linear-gradient(155deg, #1E2438 0%, #171B2B 38%, #121521 100%);
+    --card-shadow:
+      0 20px 40px rgba(0, 0, 0, 0.55),
+      0 6px 16px rgba(0, 0, 0, 0.40),
+      0 0 0 1px rgba(255, 255, 255, 0.08);
+    --card-sheen: linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 26%);
+    --card-ring: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    --brand: #8FA6FF;
+    --pill-bg: rgba(52, 211, 153, 0.14);
+    --pill-fg: #7FE3AC;
+    --pill-dot: #34D399;
+    --pill-glow: rgba(52, 211, 153, 0.18);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 480px; height: 426px;
+    background: transparent; overflow: hidden;
+    font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .stage { position: relative; width: 480px; height: 426px; background: transparent; }
+  .card {
+    position: absolute; left: 40px; top: 40px; width: 400px; height: 346px;
+    border-radius: 28px; overflow: hidden;
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0; border-radius: 28px; pointer-events: none;
+    background: var(--card-sheen);
+    box-shadow: var(--card-ring);
+  }
+  .topbar {
+    position: absolute; left: 26px; right: 26px; top: 22px; height: 26px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand {
+    font-size: 21px; font-weight: 800; letter-spacing: -0.9px; line-height: 26px;
+    color: var(--brand);
+  }
+  .pill {
+    height: 26px; padding: 0 11px 0 10px; border-radius: 13px;
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--pill-bg);
+    color: var(--pill-fg); font-size: 12.5px; font-weight: 600; letter-spacing: 0.2px;
+  }
+  .pill i {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--pill-dot);
+    box-shadow: 0 0 0 3px var(--pill-glow);
+  }
+  .art {
+    position: absolute; left: 40px; top: 46px; width: 320px; height: 150px;
+    overflow: visible;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="card">
+    <div class="topbar">
+      <div class="brand">vivo</div>
+      <div class="pill"><i></i>已连接</div>
+    </div>
+    <svg class="art" viewBox="0 0 320 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="blur5" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+        <filter id="blur2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2"/></filter>
+        <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#6D8BFF" stop-opacity="0.26"/>
+          <stop offset="1" stop-color="#6D8BFF" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="caseBody" x1="120" y1="64" x2="205" y2="138" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#FFFFFF"/>
+          <stop offset="0.42" stop-color="#F5F8FE"/>
+          <stop offset="0.78" stop-color="#E2E9F7"/>
+          <stop offset="1" stop-color="#CFD9EE"/>
+        </linearGradient>
+        <linearGradient id="caseShade" x1="198" y1="70" x2="142" y2="140" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+          <stop offset="0.6" stop-color="#B7C6E4" stop-opacity="0.24"/>
+          <stop offset="1" stop-color="#93A7D2" stop-opacity="0.55"/>
+        </linearGradient>
+        <linearGradient id="budBody" x1="-18" y1="-22" x2="18" y2="54" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#FFFFFF"/>
+          <stop offset="0.48" stop-color="#F4F7FD"/>
+          <stop offset="0.82" stop-color="#DCE5F5"/>
+          <stop offset="1" stop-color="#C7D3EA"/>
+        </linearGradient>
+        <linearGradient id="stemShade" x1="-6" y1="0" x2="6" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#A8B9DA" stop-opacity="0.35"/>
+          <stop offset="0.35" stop-color="#FFFFFF" stop-opacity="0"/>
+          <stop offset="1" stop-color="#9CAFD4" stop-opacity="0.42"/>
+        </linearGradient>
+        <radialGradient id="mesh" cx="0.36" cy="0.28" r="0.9">
+          <stop offset="0" stop-color="#414E69"/>
+          <stop offset="0.55" stop-color="#232C40"/>
+          <stop offset="1" stop-color="#121724"/>
+        </radialGradient>
+        <linearGradient id="floor" x1="160" y1="120" x2="160" y2="146" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#5E79CE" stop-opacity="0.26"/>
+          <stop offset="1" stop-color="#5E79CE" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+
+      <!-- ambient halo -->
+      <ellipse cx="160" cy="98" rx="118" ry="62" fill="url(#halo)"/>
+
+      <!-- floor shadow -->
+      <ellipse cx="160" cy="135" rx="102" ry="11" fill="url(#floor)" filter="url(#blur5)"/>
+      <ellipse cx="160" cy="136" rx="44" ry="5" fill="#2F4175" opacity="0.28" filter="url(#blur5)"/>
+      <ellipse cx="88" cy="135" rx="24" ry="4" fill="#2F4175" opacity="0.22" filter="url(#blur5)"/>
+      <ellipse cx="232" cy="134" rx="24" ry="4" fill="#2F4175" opacity="0.22" filter="url(#blur5)"/>
+
+      <!-- charging case -->
+      <g>
+        <rect x="111" y="65" width="98" height="70" rx="31" fill="url(#caseBody)"/>
+        <rect x="111" y="65" width="98" height="70" rx="31" fill="url(#caseShade)"/>
+        <path d="M122 125 C 132 134 188 134 198 125 C 188 132 132 132 122 125 Z" fill="#93A6CF" opacity="0.35" filter="url(#blur2)"/>
+        <!-- lid seam -->
+        <path d="M113 87.5 C 132 91.5, 188 91.5, 207 87.5" stroke="#B9C6E0" stroke-width="1.25" opacity="0.8"/>
+        <path d="M114 86.3 C 132 90.2, 188 90.2, 206 86.3" stroke="#FFFFFF" stroke-width="1.2" opacity="0.95"/>
+        <!-- hinge -->
+        <rect x="150" y="85.2" width="20" height="4.2" rx="2.1" fill="#C8D3E7"/>
+        <rect x="151.5" y="85.9" width="17" height="1.4" rx="0.7" fill="#FFFFFF" opacity="0.7"/>
+        <!-- glossy top highlight -->
+        <ellipse cx="143" cy="75" rx="24" ry="7.5" fill="#FFFFFF" opacity="0.95" transform="rotate(-8 143 75)" filter="url(#blur2)"/>
+        <!-- left edge sheen -->
+        <path d="M121 110 C 122 121 130 130 142 132.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.7" filter="url(#blur2)"/>
+        <!-- LED -->
+        <circle cx="160" cy="109" r="7" fill="#5B7CFF" opacity="0.35" filter="url(#blur5)"/>
+        <circle cx="160" cy="109" r="2.4" fill="#4C6BFF"/>
+        <circle cx="159.2" cy="108.2" r="0.8" fill="#CFDBFF"/>
+        <!-- crisp rim light -->
+        <rect x="111.6" y="65.6" width="96.8" height="68.8" rx="30.4" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.2"/>
+      </g>
+
+      <!-- earbud definition -->
+      <defs>
+        <g id="bud">
+          <!-- stem -->
+          <rect x="-5.9" y="5" width="11.8" height="50" rx="5.9" fill="url(#budBody)"/>
+          <rect x="-5.9" y="5" width="11.8" height="50" rx="5.9" fill="url(#stemShade)"/>
+          <rect x="-4.2" y="11" width="2.3" height="36" rx="1.15" fill="#FFFFFF" opacity="0.95"/>
+          <!-- touch pill -->
+          <rect x="-1.7" y="23" width="3.4" height="11" rx="1.7" fill="#C6D2E8" opacity="0.85"/>
+          <!-- mic -->
+          <circle cx="0" cy="49.5" r="1.15" fill="#9FB0CF"/>
+          <!-- head -->
+          <path d="M-22,-3 C -22.5,-15 -12,-23 1,-22.2 C 14,-21.4 22.5,-12 22.5,0 C 22.5,11 14,18 2,18 C -10,18 -21.5,10 -22,-3 Z" fill="url(#budBody)"/>
+          <path d="M-18.5,6.5 C -10,15.5 8,18 19.5,8 C 16,15.5 9,18.6 2,18.6 C -9,18.6 -16.5,13.5 -18.5,6.5 Z" fill="#A9BBDD" opacity="0.55"/>
+          <!-- speaker nozzle + mesh -->
+          <ellipse cx="12.6" cy="-1.8" rx="9.2" ry="11.6" transform="rotate(-8 12.6 -1.8)" fill="#E6ECF8"/>
+          <ellipse cx="12.6" cy="-1.8" rx="9.2" ry="11.6" transform="rotate(-8 12.6 -1.8)" stroke="#B9C7E1" stroke-width="0.9" opacity="0.8"/>
+          <ellipse cx="13.4" cy="-1.8" rx="6.4" ry="9.2" transform="rotate(-8 13.4 -1.8)" fill="url(#mesh)"/>
+          <ellipse cx="11.6" cy="-5.2" rx="2.3" ry="3.4" transform="rotate(-8 11.6 -5.2)" fill="#7685A0" opacity="0.35"/>
+          <!-- rear vent -->
+          <circle cx="-10.5" cy="-8.5" r="1.15" fill="#A3B3D1" opacity="0.8"/>
+          <!-- glossy head highlight -->
+          <ellipse cx="-7" cy="-12" rx="11.5" ry="6" transform="rotate(-22 -7 -12)" fill="#FFFFFF" opacity="0.98" filter="url(#blur2)"/>
+          <!-- tiny blue rim reflection -->
+          <path d="M-15 9 C -7 17 9 18.5 19 10" stroke="#8FA8FF" stroke-width="1" stroke-linecap="round" opacity="0.3"/>
+          <!-- sensor ring -->
+          <circle cx="0" cy="15.5" r="1.25" fill="#A9B9D6" opacity="0.85"/>
+        </g>
+      </defs>
+
+      <!-- left earbud -->
+      <use href="#bud" transform="translate(88,70) rotate(-16) scale(0.94)"/>
+      <!-- right earbud (mirrored) -->
+      <use href="#bud" transform="translate(232,69) rotate(16) scale(-0.94,0.94)"/>
+    </svg>
+  </div>
+</div>
+</body>
+</html>

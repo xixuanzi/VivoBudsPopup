@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; width: 256px; height: 256px; background: transparent; overflow: hidden; }
+  svg { display: block; width: 256px; height: 256px; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="34" y1="22" x2="224" y2="238" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6280FF"/>
+      <stop offset="0.52" stop-color="#4763FF"/>
+      <stop offset="1" stop-color="#2B40DB"/>
+    </linearGradient>
+    <linearGradient id="bud" x1="-22" y1="-24" x2="20" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.6" stop-color="#F1F5FF"/>
+      <stop offset="1" stop-color="#CBD8FF"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#1222A8" flood-opacity="0.32"/>
+    </filter>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+    <g id="earbud">
+      <rect x="-6.4" y="5" width="12.8" height="51" rx="6.4" fill="url(#bud)"/>
+      <rect x="-4.6" y="11" width="2.4" height="36" rx="1.2" fill="#FFFFFF" opacity="0.95"/>
+      <circle cx="0" cy="49.5" r="1.4" fill="#A9BBF0"/>
+      <path d="M-22.5,-3 C -23,-15.5 -12,-23.5 1,-22.7 C 14.5,-21.9 23,-12 23,0 C 23,11.5 14.5,18.5 2,18.5 C -10,18.5 -22,10.5 -22.5,-3 Z" fill="url(#bud)"/>
+      <ellipse cx="13.2" cy="-1.8" rx="7.2" ry="10" transform="rotate(-8 13.2 -1.8)" fill="#2D45C9" opacity="0.88"/>
+      <ellipse cx="11.2" cy="-5.2" rx="2.6" ry="3.6" transform="rotate(-8 11.2 -5.2)" fill="#7C93FF" opacity="0.45"/>
+      <ellipse cx="-7.5" cy="-12.5" rx="9.5" ry="4.6" transform="rotate(-22 -7.5 -12.5)" fill="#FFFFFF" opacity="0.9" filter="url(#blur)"/>
+    </g>
+  </defs>
+
+  <rect x="14" y="14" width="228" height="228" rx="58" fill="url(#bg)"/>
+  <rect x="14.8" y="14.8" width="226.4" height="226.4" rx="57.2" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.6"/>
+  <path d="M42 70 C 66 34 120 22 164 28" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.16" filter="url(#blur)"/>
+
+  <ellipse cx="128" cy="204" rx="66" ry="13" fill="#182BB5" opacity="0.34" filter="url(#blur)"/>
+
+  <g filter="url(#shadow)">
+    <use href="#earbud" transform="translate(86,100) rotate(-15) scale(1.46)"/>
+    <use href="#earbud" transform="translate(170,99) rotate(15) scale(-1.46,1.46)"/>
+  </g>
+</svg>
+</body>
+</html>

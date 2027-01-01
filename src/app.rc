@@ -1,0 +1,7 @@
+#include <windows.h>
+#include "resource.h"
+
+101 ICON "assets/app.ico"
+201 RCDATA "assets/card_light.png"
+202 RCDATA "assets/card_dark.png"
+1 24 "src/app.manifest"
