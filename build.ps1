@@ -25,6 +25,7 @@ $sources = @(
     (Join-Path $root 'src\main.cpp'),
     (Join-Path $root 'src\bluetooth.cpp'),
     (Join-Path $root 'src\popup.cpp'),
+    (Join-Path $root 'src\minibar.cpp'),
     (Join-Path $root 'src\log.cpp')
 )
 $argsList = @(
