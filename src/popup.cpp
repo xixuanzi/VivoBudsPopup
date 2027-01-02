@@ -165,8 +165,10 @@ PopupWindow::~PopupWindow() {
     Destroy();
 }
 
-bool PopupWindow::Init(HINSTANCE instance) {
+bool PopupWindow::Init(HINSTANCE instance, HWND notifyWnd, UINT notifyMsg) {
     instance_ = instance;
+    notifyWnd_ = notifyWnd;
+    notifyMsg_ = notifyMsg;
 
     WNDCLASSW wc{};
     wc.style = 0;
@@ -312,12 +314,17 @@ void PopupWindow::Dismiss(bool immediate) {
         KillTimer(hwnd_, kAnimTimer);
         phase_ = Phase::Hidden;
         ShowWindow(hwnd_, SW_HIDE);
+        NotifyHidden();
         return;
     }
     if (phase_ == Phase::Leaving) return;
     phase_ = Phase::Leaving;
     phaseStart_ = GetTickCount64();
     SetTimer(hwnd_, kAnimTimer, 15, nullptr);
+}
+
+void PopupWindow::NotifyHidden() {
+    if (notifyWnd_ && notifyMsg_) PostMessageW(notifyWnd_, notifyMsg_, 0, 0);
 }
 
 void PopupWindow::ApplyFrame(int offsetPx, int alpha) {
@@ -372,6 +379,7 @@ void PopupWindow::Tick() {
                 KillTimer(hwnd_, kAnimTimer);
                 phase_ = Phase::Hidden;
                 ShowWindow(hwnd_, SW_HIDE);
+                NotifyHidden();
                 return;
             }
             const float u = (float)elapsed / (float)kLeaveMs;

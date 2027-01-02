@@ -22,7 +22,7 @@ public:
     PopupWindow() = default;
     ~PopupWindow();
 
-    bool Init(HINSTANCE instance);
+    bool Init(HINSTANCE instance, HWND notifyWnd = nullptr, UINT notifyMsg = 0);
     void Destroy();
 
     // themeOverride: -1 = follow Windows app theme, 0 = light, 1 = dark
@@ -40,8 +40,11 @@ private:
     void Render();
     void ApplyFrame(int offsetPx, int alpha);
     void Tick();
+    void NotifyHidden();
 
     HWND hwnd_ = nullptr;
+    HWND notifyWnd_ = nullptr;
+    UINT notifyMsg_ = 0;
     HINSTANCE instance_ = nullptr;
     Phase phase_ = Phase::Hidden;
     ULONGLONG phaseStart_ = 0;
